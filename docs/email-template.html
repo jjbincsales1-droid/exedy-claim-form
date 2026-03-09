@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>EXEDY Claim Request Form - Email Template</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .header {
+      background: #2E5C8A;
+      color: #ffffff;
+      padding: 24px 32px;
+      text-align: center;
+    }
+    .header img {
+      height: 48px;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+    .body-content {
+      padding: 28px 32px;
+      color: #333333;
+      line-height: 1.6;
+    }
+    .body-content p {
+      margin: 0 0 14px;
+    }
+    .link-box {
+      display: block;
+      background: #2E5C8A;
+      color: #ffffff !important;
+      text-align: center;
+      padding: 14px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      margin: 20px 0;
+    }
+    .link-box:hover {
+      background: #1d4a6e;
+    }
+    .steps {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .steps li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+    .steps li strong {
+      color: #2E5C8A;
+    }
+    .section-title {
+      font-weight: bold;
+      color: #2E5C8A;
+      font-size: 15px;
+      margin: 20px 0 8px;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 4px;
+    }
+    .note-box {
+      background: #f0f5fa;
+      border-left: 4px solid #2E5C8A;
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 13px;
+    }
+    .footer {
+      background: #f8f8f8;
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: #888888;
+      border-top: 1px solid #eeeeee;
+    }
+    /* Print styles for copying */
+    @media print {
+      body { background: white; padding: 0; }
+      .email-container { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>EXEDY Warranty Claim Request Form</h1>
+    <p>EXEDY South Africa (Pty) Limited</p>
+  </div>
+
+  <!-- Body -->
+  <div class="body-content">
+    <p>Good day,</p>
+
+    <p>Please use the link below to complete the <strong>EXEDY Warranty Claim Request Form</strong>. This online form replaces the previous paper/document-based process and allows you to submit your claim directly.</p>
+
+    <a class="link-box" href="http://10.0.0.21:8080">
+      Open Claim Request Form
+    </a>
+
+    <div class="section-title">How to fill in the form</div>
+
+    <ol class="steps">
+      <li><strong>Customer Details</strong> &mdash; Enter your company/distributor name, contact person, phone number, position, end customer name, and Customer POD number.</li>
+      <li><strong>Vehicle Details</strong> &mdash; Provide the vehicle make, model and year, chassis number, clutch kit number, total mileage, and mileage since the clutch was installed.</li>
+      <li><strong>Parts Returned</strong> &mdash; For each part being returned (Clutch Cover, Disc, Releaser, Flywheel, Spigot Bearing), fill in the description, EXEDY part number, customer part number, and any notes.</li>
+      <li><strong>Customer Complaint</strong> &mdash; Describe the issue or complaint in detail.</li>
+      <li><strong>Claim Requirement Documents</strong> &mdash; Tick the checkboxes for all documents that have been included with the claim (flywheel skim invoice, date of fitment, odometer readings, flywheel pictures, full product returned).</li>
+      <li><strong>Submit</strong> &mdash; Click the green <em>"Submit Claim"</em> button at the top of the page to send your claim. You will receive a confirmation once submitted.</li>
+    </ol>
+
+    <div class="note-box">
+      <strong>Tip:</strong> You can also use the <em>"Print / Save PDF"</em> button to save a copy of the completed form for your records before submitting.
+    </div>
+
+    <p>If you have any questions or experience any issues accessing the form, please contact us.</p>
+
+    <p>
+      Kind regards,<br>
+      <strong>EXEDY South Africa</strong>
+    </p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    EXEDY South Africa (Pty) Limited<br>
+    2 Raven Road, Laser Park, Honeydew, Gauteng, 2170<br>
+    Tel: (011) 794-5400 &bull; Fax: (011) 794-2862<br>
+    Email: exedysa@exedy.co.za
+  </div>
+</div>
+
+</body>
+</html>

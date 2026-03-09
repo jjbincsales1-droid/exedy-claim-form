@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Backend (FastAPI)",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "uvicorn", "main:app", "--reload", "--host", "0.0.0.0", "--port", "8000", "--app-dir", "web/backend"],
+      "port": 8000
+    },
+    {
+      "name": "Frontend (React/Vite)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "web/frontend", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "Claim Form",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8080", "--bind", "0.0.0.0", "--directory", "web/claim-form"],
+      "port": 8080
+    }
+  ]
+}
