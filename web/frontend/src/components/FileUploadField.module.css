@@ -1,0 +1,53 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+
+.required { color: #e53e3e; margin-left: 2px; }
+
+.sampleLink {
+  font-size: 0.75rem;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.sampleLink::before { content: "↓ "; }
+.sampleLink:hover { opacity: 1; text-decoration: underline; }
+
+.hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-family: monospace;
+}
+
+.input {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filename {
+  font-size: 0.8rem;
+  color: #16a34a;
+  font-weight: 500;
+}

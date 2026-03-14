@@ -1,0 +1,26 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff5f5;
+  border: 1px solid #fc8181;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: #c53030;
+  font-size: 0.9rem;
+}
+
+.icon { font-size: 1.1rem; flex-shrink: 0; }
+.message { flex: 1; line-height: 1.4; }
+
+.dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #c53030;
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+}

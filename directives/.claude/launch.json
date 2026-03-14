@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Backend (FastAPI)",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "uvicorn", "main:app", "--reload", "--port", "8000", "--app-dir", "/Users/joel/CCVID/web/backend"],
+      "port": 8000
+    },
+    {
+      "name": "Frontend (React/Vite)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/joel/CCVID/web/frontend", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}
