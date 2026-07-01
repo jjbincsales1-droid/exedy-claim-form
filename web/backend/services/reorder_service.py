@@ -17,6 +17,8 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
+from services import db_service  # noqa: E402 (imported after sys.path is extended below)
+
 # ---------------------------------------------------------------------------
 # Path setup — add project root so `execution` package is importable
 # ---------------------------------------------------------------------------
@@ -64,9 +66,14 @@ REQUIRED_COLS: Dict[str, List[str]] = {
 # ---------------------------------------------------------------------------
 
 async def save_uploads(session_id: str, files: Dict) -> None:
-    """Save uploaded files to the session input directory."""
+    """Save uploaded files to the session input directory and persist to DB."""
     input_dir = SESSIONS_DIR / session_id / "inputs"
     input_dir.mkdir(parents=True, exist_ok=True)
+
+    # Register session in DB immediately
+    db_service.create_session(session_id)
+
+    loaded_dfs: Dict[str, pd.DataFrame] = {}
     for field_name, upload_file in files.items():
         ext = Path(upload_file.filename).suffix if upload_file.filename else ".csv"
         if ext not in (".csv", ".xlsx", ".xls"):
@@ -74,6 +81,18 @@ async def save_uploads(session_id: str, files: Dict) -> None:
         dest = input_dir / f"{field_name}{ext}"
         content = await upload_file.read()
         dest.write_bytes(content)
+
+        # Read back so we can persist to DB (file already validated on /run, so
+        # we do a best-effort read here — failures are non-fatal)
+        try:
+            if ext == ".csv":
+                loaded_dfs[field_name] = pd.read_csv(dest)
+            else:
+                loaded_dfs[field_name] = pd.read_excel(dest)
+        except Exception:
+            pass  # DB persistence is optional; file is still saved to disk
+
+    db_service.save_input_tables(session_id, loaded_dfs)
 
 
 def get_output_path(session_id: str) -> Optional[Path]:
@@ -180,22 +199,26 @@ def run_analysis(session_id: str, run_date_str: Optional[str] = None) -> Dict[st
     write_output(fg_df, rm_df, str(output_dir), run_date)
 
     # Build summary counts
+    run_date_str = run_date.strftime("%Y-%m-%d")
     summary = {
-        "fg_total":           len(fg_df),
+        "fg_total":               len(fg_df),
         "fg_production_required": int(fg_df["status"].str.startswith("Order Required").sum()),
-        "fg_excess":          int((fg_df["status"] == "Excess Stock").sum()),
-        "fg_no_demand":       int((fg_df["status"] == "No Demand History").sum()),
-        "fg_spikes":          int((fg_df["spike_count"] > 0).sum()) if "spike_count" in fg_df.columns else 0,
-        "fg_seasonal_adj":    int((fg_df["seasonal_factor"] > 1.05).sum()) if "seasonal_factor" in fg_df.columns else 0,
-        "rm_total":           len(rm_df),
-        "rm_order_required":  int(rm_df["status"].str.startswith("Order Required").sum()) if not rm_df.empty else 0,
+        "fg_excess":              int((fg_df["status"] == "Excess Stock").sum()),
+        "fg_no_demand":           int((fg_df["status"] == "No Demand History").sum()),
+        "fg_spikes":              int((fg_df["spike_count"] > 0).sum()) if "spike_count" in fg_df.columns else 0,
+        "fg_seasonal_adj":        int((fg_df["seasonal_factor"] > 1.05).sum()) if "seasonal_factor" in fg_df.columns else 0,
+        "rm_total":               len(rm_df),
+        "rm_order_required":      int(rm_df["status"].str.startswith("Order Required").sum()) if not rm_df.empty else 0,
     }
+
+    # Persist outputs to DB (non-fatal if DB is not configured)
+    db_service.save_output_tables(session_id, fg_df, rm_df, summary, run_date_str)
 
     return {
         "session_id":      session_id,
-        "run_date":        run_date.strftime("%Y-%m-%d"),
+        "run_date":        run_date_str,
         "fg_data":         _serialize(fg_df),
         "rm_data":         _serialize(rm_df) if not rm_df.empty else [],
         "summary":         summary,
-        "output_filename": f"reorder_{run_date.strftime('%Y-%m-%d')}.xlsx",
+        "output_filename": f"reorder_{run_date_str}.xlsx",
     }
